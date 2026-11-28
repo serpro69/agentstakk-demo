@@ -1,0 +1,7 @@
+raw/
+out/hero.gif
+out/gif.gif
+out/*.mp4
+out/cap/
+out/*.filter
+__pycache__/

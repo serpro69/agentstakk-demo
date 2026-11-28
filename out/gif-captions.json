@@ -1,0 +1,38 @@
+[
+ [
+  0.0,
+  2.0,
+  "",
+  "DESIGN · 5 agents verify the claims"
+ ],
+ [
+  2.0,
+  4.0,
+  "",
+  "DESIGN REVIEW · 12 findings, 4 corroborated"
+ ],
+ [
+  4.0,
+  6.0,
+  "",
+  "IMPLEMENT + TEST · mutation caught"
+ ],
+ [
+  6.0,
+  8.0,
+  "",
+  "CODE REVIEW · Codex finds a leak"
+ ],
+ [
+  8.0,
+  10.0,
+  "",
+  "BOTH REVIEWERS AGREE · fixed"
+ ],
+ [
+  10.0,
+  12.0,
+  "",
+  "DRAFT PR · task done"
+ ]
+]

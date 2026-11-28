@@ -1,0 +1,122 @@
+[
+ [
+  3.5,
+  7.0,
+  "DESIGN · Sonnet 5.5",
+  "/kk:design <issue> · loads its instructions before touching the issue"
+ ],
+ [
+  7.0,
+  10.0,
+  "DESIGN · Sonnet 5.5",
+  "Detects Go and asks to activate the Go profile"
+ ],
+ [
+  10.0,
+  12.5,
+  "DESIGN · Sonnet 5.5",
+  "Refinement questions · 2.6 min → 2 s"
+ ],
+ [
+  12.5,
+  17.0,
+  "DESIGN · Sonnet 5.5",
+  "/kk:chain-of-verification · 5 isolated agents check the net/http claims"
+ ],
+ [
+  17.0,
+  20.0,
+  "DESIGN · Sonnet 5.5",
+  "Claims confirmed → design.md, implementation.md, tasks.md · 5.8 min → 3 s"
+ ],
+ [
+  20.0,
+  24.0,
+  "DESIGN · Sonnet 5.5",
+  "/kk:review-design · Claude reviewer + Codex, independently · 5.5 min → 4 s"
+ ],
+ [
+  24.0,
+  27.8,
+  "DESIGN · Sonnet 5.5",
+  "12 findings · 4 found by both reviewers"
+ ],
+ [
+  27.8,
+  31.6,
+  "DESIGN · Sonnet 5.5",
+  "Each finding re-checked against the code · 12/12 valid, fixed, committed"
+ ],
+ [
+  31.6,
+  34.1,
+  "IMPLEMENT · Opus 5.5",
+  "/kk:implement Task 1 · loads its instructions"
+ ],
+ [
+  34.1,
+  36.1,
+  "IMPLEMENT · Opus 5.5",
+  "Go profile guidance: concurrency, context, security, with Load-if rules"
+ ],
+ [
+  36.1,
+  38.6,
+  "IMPLEMENT · Opus 5.5",
+  "Writes the code → /kk:test writes the tests"
+ ],
+ [
+  38.6,
+  40.1,
+  "IMPLEMENT · Opus 5.5",
+  "A test hangs · diagnosed with a goroutine dump · 6.3 min → 1.5 s"
+ ],
+ [
+  40.1,
+  44.1,
+  "IMPLEMENT · Opus 5.5",
+  "Mutation check: injects a bug, the test must fail. It does."
+ ],
+ [
+  44.1,
+  47.6,
+  "IMPLEMENT · Opus 5.5",
+  "/kk:review-code · Go review checklists → Claude reviewer + Codex"
+ ],
+ [
+  47.6,
+  50.1,
+  "IMPLEMENT · Opus 5.5",
+  "Review round 1 · 6.7 min → 2.5 s"
+ ],
+ [
+  50.1,
+  53.6,
+  "IMPLEMENT · Opus 5.5",
+  "Fixes the findings · 5 new mutations, all killed"
+ ],
+ [
+  53.6,
+  57.6,
+  "IMPLEMENT · Opus 5.5",
+  "Round 2: Codex finds a semaphore leak the fix introduced"
+ ],
+ [
+  57.6,
+  60.6,
+  "IMPLEMENT · Opus 5.5",
+  "Found by both reviewers independently → fixed and re-verified"
+ ],
+ [
+  60.6,
+  64.6,
+  "IMPLEMENT · Opus 5.5",
+  "The only decisions it escalates to you"
+ ],
+ [
+  64.6,
+  68.1,
+  "IMPLEMENT · Opus 5.5",
+  "Task 1 done · committed · draft PR #2 · 31 min of real time"
+ ]
+]
