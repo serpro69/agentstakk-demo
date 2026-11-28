@@ -33,6 +33,9 @@ func run(logger *slog.Logger) error {
 		Subscribers: splitList(os.Getenv("RELAY_SUBSCRIBERS")),
 		Workers:     envInt("RELAY_WORKERS", 4),
 		QueueSize:   envInt("RELAY_QUEUE_SIZE", 1024),
+		MaxAttempts: envInt("RELAY_MAX_ATTEMPTS", 6),
+		BaseDelay:   time.Duration(envInt("RELAY_RETRY_BASE_DELAY_MS", 1000)) * time.Millisecond,
+		MaxInFlight: envInt("RELAY_MAX_IN_FLIGHT", 4096),
 		Client:      &http.Client{Timeout: 10 * time.Second},
 		Logger:      logger,
 	})

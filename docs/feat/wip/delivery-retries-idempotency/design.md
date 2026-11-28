@@ -90,7 +90,7 @@ The length cap exists because the store is never evicted: the server already cap
 |---|---|---|
 | `RELAY_MAX_ATTEMPTS` | `6` | Total attempts per subscriber, including the first. `1` disables retries. |
 | `RELAY_RETRY_BASE_DELAY_MS` | `1000` | Delay before the second attempt; doubles each time. |
-| `RELAY_MAX_IN_FLIGHT` | `256` | Upper bound on concurrent (event, subscriber) deliveries, including ones sleeping between retries. |
+| `RELAY_MAX_IN_FLIGHT` | `4096` | Upper bound on concurrent (event, subscriber) deliveries, including ones sleeping between retries. |
 
 With the defaults, the delays are 1, 2, 4, 8 and 16 seconds, about 31 s in total. This covers a typical single-instance restart with health checks, which a 7.5 s window would not. Shutdown abandons pending retries after the 10 s drain timeout, so a restart of the relay itself loses events still retrying.
 
@@ -100,9 +100,9 @@ With the defaults, the delays are 1, 2, 4, 8 and 16 seconds, about 31 s in total
 
 1. A subscriber outage lasts less than the total backoff window (about 31 s at defaults). A longer outage still loses the event, and that is accepted.
 2. Sizing for this demo: peak load of at most about 50 events per second, and at most about 100,000 keyed events over the process lifetime. With keys capped at 255 bytes, the key store stays under roughly 40 MB in the worst case. If the real numbers are far higher, add eviction and revisit `MaxInFlight`.
-3. The default `MaxInFlight` of 256 is enough for those loads: at 50 events per second to a few subscribers, one subscriber that is down for the full window holds well under 256 deliveries. If it is not, workers block and producers see 503 rather than the relay growing without bound.
+3. The default `MaxInFlight` of 4096 covers those loads: at 50 events per second, a subscriber that is down and answering quickly for the full ~31 s window holds about 1,550 deliveries, so two such subscribers fit. A subscriber whose every attempt hits the 10 s client timeout holds each delivery for about 91 s (about 4,550 at peak), which exceeds the bound. Beyond the bound, workers block, healthy subscribers wait, and producers see 503 rather than the relay growing without bound. Worst-case memory at the bound is a few tens of MB (goroutine stacks; each event's body is shared across its subscribers). (Revised 2026-11-28: the original default of 256 filled in about 5 s at peak; raised by user decision during Task 1.)
 4. A subscriber that already received an event can safely receive a duplicate when the 2xx response is lost to a timeout. Subscribers deduplicate on the body `id` or the forwarded key.
-5. "Retryable" means a transport error, a timeout, a 5xx, or a 429. Everything else, including redirects, is a permanent failure.
+5. "Retryable" means a transport error, a timeout, a 5xx (500–599), or a 429. Everything else, including redirects, is a permanent failure. Accepted exception (user decision, 2026-11-28): a 3xx whose `Location` header does not parse reaches the relay as a `Client.Do` error, because Go parses `Location` before calling `CheckRedirect`, so it is retried like a transport error.
 6. Events without an `Idempotency-Key` are never deduplicated by the relay.
 
 ## Not Doing
