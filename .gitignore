@@ -2,6 +2,7 @@ raw/
 out/hero.gif
 out/gif.gif
 out/*.mp4
+!out/hero.mp4
 out/cap/
 out/*.filter
 __pycache__/

@@ -13,7 +13,8 @@ BAR = 88 if name == 'hero' else 96
 
 caps = json.load(open('out/%s-captions.json' % name))
 os.makedirs('out/cap', exist_ok=True)
-filters = ['[0:v]fps=30,pad=w=ceil(iw/2)*2:h=ih+%d:x=0:y=0:color=0x181825[v0]' % BAR]
+FPS = os.environ.get('FPS', '30')
+filters = ['[0:v]fps=' + FPS + ',pad=w=ceil(iw/2)*2:h=ih+%d:x=0:y=0:color=0x181825[v0]' % BAR]
 first, last = caps[0][0], caps[-1][1]
 cur = 'v0'
 for i, m in enumerate(json.load(open('out/%s-highlights.json' % name))):

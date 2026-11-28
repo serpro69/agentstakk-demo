@@ -16,7 +16,8 @@ The sessions took 21 and 31 minutes. The video is 72 seconds: long stretches are
 | `out/hero.cast`, `out/gif.cast` | The cut recordings ([asciicast v3](https://docs.asciinema.org/manual/asciicast/v3/)). Play them with `asciinema play`. |
 | `out/*-captions.json` | Caption text and timing, in seconds of the cut. |
 | `out/*-highlights.json` | Pixel boxes of the highlighted phrases, found in the emulated screen at each hold. |
-| `out/loop.gif` | The 12-second loop. The MP4 is hosted in the Agentstakk README. |
+| `out/hero.mp4` | The 72-second video, as in the Agentstakk README. The Agentstakk docs embed it from here. |
+| `out/loop.gif` | The 12-second loop. |
 | `timelines/` | Transcript events mapped to recording time, used to choose the cut points. |
 | `compose.py` | The cut list. It turns the two source recordings into a cut recording, a caption timeline and highlight boxes. |
 | `render.sh` | Renders a cut recording to GIF with [agg](https://github.com/asciinema/agg). |
@@ -45,6 +46,6 @@ To rebuild the outputs from the cut recordings:
 ./render.sh gif 2.0 && python3 mkvideo.py gif          # out/loop.gif
 ```
 
-Set `CRF` to change MP4 quality. The default is 18; the published video uses 25 to stay under GitHub's 10 MB upload limit.
+Set `CRF` to change MP4 quality and `FPS` to change its frame rate. The defaults are 18 and 30; the published video uses CRF 25 to stay under GitHub's 10 MB upload limit.
 
 `compose.py hero out` and `compose.py gif out` regenerate the cuts. They need the source recordings in `raw/`, or at the paths in `DESIGN_CAST` and `IMPLEMENTATION_CAST`.
