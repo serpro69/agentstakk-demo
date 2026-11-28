@@ -18,7 +18,7 @@ Follow the existing style: short doc comments on exported identifiers, `log/slog
 
 Files: `relay/relay.go`, `main.go`, `relay/relay_test.go`.
 
-**`relay.Config`** gains `MaxAttempts`, `BaseDelay` and `MaxInFlight`. In `New`: treat `MaxAttempts < 1` as 1; treat `MaxInFlight < 1` as a default of 256; copy the supplied `http.Client` and set `CheckRedirect` on the copy to return `http.ErrUseLastResponse`, so the caller's client is not mutated and the relay never follows redirects. Document the semantics in the field comments (`MaxAttempts` counts the first try).
+**`relay.Config`** gains `MaxAttempts`, `BaseDelay` and `MaxInFlight`. In `New`: treat `MaxAttempts < 1` as 1; treat `MaxInFlight < 1` as a default of 4096; copy the supplied `http.Client` and set `CheckRedirect` on the copy to return `http.ErrUseLastResponse`, so the caller's client is not mutated and the relay never follows redirects. Document the semantics in the field comments (`MaxAttempts` counts the first try).
 
 **`Relay`** gains a `deliveries sync.WaitGroup`, a semaphore (a buffered channel of `MaxInFlight`), and the relay context with its cancel function. `Start(ctx)` creates the context with `context.WithCancel(ctx)` and stores it; the attempt loop and the semaphore wait read cancellation from it.
 
@@ -35,7 +35,7 @@ Files: `relay/relay.go`, `main.go`, `relay/relay_test.go`.
 
 Do not add header forwarding here; Task 3 adds the idempotency key and the `post` change that carries it.
 
-**`main.go`.** Read `RELAY_MAX_ATTEMPTS` (default 6), `RELAY_RETRY_BASE_DELAY_MS` (default 1000) and `RELAY_MAX_IN_FLIGHT` (default 256) with `envInt`, converting the delay to a `time.Duration`, and pass them in `relay.Config`.
+**`main.go`.** Read `RELAY_MAX_ATTEMPTS` (default 6), `RELAY_RETRY_BASE_DELAY_MS` (default 1000) and `RELAY_MAX_IN_FLIGHT` (default 4096) with `envInt`, converting the delay to a `time.Duration`, and pass them in `relay.Config`.
 
 **Tests** (in `relay/relay_test.go`; use base delays of a few milliseconds unless a test says otherwise). The existing `recorder` can be extended or a small second handler used:
 - A subscriber failing with 500 twice and then succeeding receives the event three times in total. Verify: the request count on the test server and the final delivery.
